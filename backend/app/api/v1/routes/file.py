@@ -223,6 +223,9 @@ def get_folder(
     folder = FileService.get_folder(path)
     folder = FolderRead.from_orm(folder, expand, expand_depth)
 
+    if not folder.items:
+        raise HTTPException(404, "Folder not found")
+
     if sort:
         reverse = False
         attr = sort
