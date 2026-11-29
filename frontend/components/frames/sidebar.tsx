@@ -20,12 +20,13 @@ import { copyToClipboard as copyText } from "@/lib/utils/actions";
 
 interface FramesSidebarProps {
   children: React.ReactNode;
-  handleSwitch: (next: boolean) => void;
   isFetching?: boolean;
-  frmae: FramesFeedResponse;
+  frame: FramesFeedResponse;
+  switchPrevFrame: () => void;
+  switchNextFrame: () => void;
   handleReload: () => void;
   codePreview: boolean;
-  handleCodePreview: (path: string) => void;
+  handleCodePreview: () => void;
 }
 
 const copyToClipboard = async (text: string) => {
@@ -43,49 +44,41 @@ const copyToClipboard = async (text: string) => {
 
 export const FramesSidebar = ({
   children,
-  frmae,
-  handleSwitch,
+  frame,
+  switchPrevFrame,
+  switchNextFrame,
   handleReload,
   handleCodePreview,
   isFetching,
   codePreview,
 }: FramesSidebarProps) => {
   const handleRedirect = () => {
-    window.open(frmae.url, "_blank");
+    window.open(frame.url, "_blank");
   };
   const router = useRouter();
 
   const handleCopy = async () => {
-    const { data } = await createShortLink(frmae.url);
-    await copyToClipboard(data?.url || frmae.url);
+    const { data } = await createShortLink(frame.path);
+    await copyToClipboard(data?.url || frame.url);
   };
 
+  let viewIcon = codePreview ? Eye : Code;
+  let viewTtile = codePreview ? "Code": "Render";
+
   const navItems = [
-    {
-      icon: codePreview ? Eye : Code,
-      onClick: () => handleCodePreview(frmae.path),
-      title: "Code",
-    },
-    { icon: ExternalLink, onClick: handleRedirect, title: "Open in new tab" },
-    {
-      icon: ChevronUp,
-      onClick: () => handleSwitch(false),
-      title: "Back",
-    },
-    {
-      icon: ChevronDown,
-      onClick: () => handleSwitch(true),
-      title: "Next",
-    },
-    { icon: Copy, onClick: handleCopy, title: "Copy" },
-    { icon: RefreshCw, onClick: handleReload, title: "Reload" },
-    { icon: Home, onClick: () => router.push("/"), title: "Home" },
+    { icon: viewIcon,     onClick: handleCodePreview,      title: viewTtile },
+    { icon: ExternalLink, onClick: handleRedirect,         title: "Open in new tab" },
+    { icon: ChevronUp,    onClick: switchPrevFrame,        title: "Back" },
+    { icon: ChevronDown,  onClick: switchNextFrame,        title: "Next" },
+    { icon: Copy,         onClick: handleCopy,             title: "Copy" },
+    { icon: RefreshCw,    onClick: handleReload,           title: "Reload" },
+    { icon: Home,         onClick: () => router.push("/"), title: "Home" },
   ];
 
   return (
     <div
       className="flex h-screen w-full flex-col 
-    md:flex-row overflow-hidden bg-background"
+      md:flex-row overflow-hidden bg-background"
     >
       <div className="flex-1 min-w-0 min-h-0 relative overflow-hidden">
         {children}
@@ -101,7 +94,7 @@ export const FramesSidebar = ({
         gap-2
         border-border/50 bg-muted/10
         shrink-0
-      "
+        "
       >
         <div
           className="
@@ -113,7 +106,7 @@ export const FramesSidebar = ({
           border bg-background shadow-sm
           w-full md:w-auto
           justify-around md:justify-center
-        "
+          "
         >
           {navItems.map((item, index, array) => (
             <div key={item.title} className="contents">
