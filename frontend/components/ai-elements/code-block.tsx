@@ -31,6 +31,11 @@ import {
 import { cn } from "@/lib/utils";
 import { copyToClipboard as copyText } from "@/lib/utils/actions";
 
+// This was leaking memory
+// Fixed for now
+// But this component should be removed
+// or atleast moved from this "ai-elements" thing
+
 // Shiki uses bitflags for font styles: 1=italic, 2=bold, 4=underline
 // oxlint-disable-next-line eslint(no-bitwise)
 const isItalic = (fontStyle: number | undefined) => fontStyle && fontStyle & 1;
@@ -124,34 +129,76 @@ const highlighterCache = new Map<
   Promise<HighlighterGeneric<BundledLanguage, BundledTheme>>
 >();
 
-// Token cache
+// Subscribers for async token updates
+const MAX_TOKEN_CACHE_SIZE = 100;
+
 const tokensCache = new Map<string, TokenizedCode>();
 
-// Subscribers for async token updates
-const subscribers = new Map<string, Set<(result: TokenizedCode) => void>>();
+const inFlightHighlights = new Map<string, Promise<TokenizedCode>>();
 
-const getTokensCacheKey = (code: string, language: BundledLanguage) => {
-  const start = code.slice(0, 100);
-  const end = code.length > 100 ? code.slice(-100) : "";
-  return `${language}:${code.length}:${start}:${end}`;
+const getTokensCacheKey = (
+  code: string,
+  language: BundledLanguage,
+) => {
+  let hash1 = 2166136261;
+  let hash2 = 5381;
+
+  for (let i = 0; i < code.length; i++) {
+    const char = code.charCodeAt(i);
+
+    hash1 = Math.imul(hash1 ^ char, 16777619);
+    hash2 = Math.imul(hash2, 33) ^ char;
+  }
+
+  return `${language}:${code.length}:${hash1 >>> 0}:${hash2 >>> 0}`;
 };
+
+// LRU cache
+const getCachedTokens = (key: string): TokenizedCode | null => {
+  const cached = tokensCache.get(key);
+
+  if (!cached) return null;
+
+  tokensCache.delete(key);
+  tokensCache.set(key, cached);
+
+  return cached;
+};
+
+const setCachedTokens = (key: string, value: TokenizedCode) => {
+  tokensCache.delete(key);
+  tokensCache.set(key, value);
+
+  if (tokensCache.size > MAX_TOKEN_CACHE_SIZE) {
+    const oldestKey = tokensCache.keys().next().value;
+
+    if (oldestKey !== undefined) {
+      tokensCache.delete(oldestKey);
+    }
+  }
+};
+
 
 const getHighlighter = (
   language: BundledLanguage,
 ): Promise<HighlighterGeneric<BundledLanguage, BundledTheme>> => {
   const cached = highlighterCache.get(language);
-  if (cached) {
-    return cached;
-  }
 
-  const highlighterPromise = createHighlighter({
+  if (cached) return cached;
+
+  const promise = createHighlighter({
     langs: [language],
     themes: ["github-light", "github-dark"],
+  }).catch((error) => {
+    highlighterCache.delete(language);
+    throw error;
   });
 
-  highlighterCache.set(language, highlighterPromise);
-  return highlighterPromise;
+  highlighterCache.set(language, promise);
+
+  return promise;
 };
+
 
 // Create raw tokens for immediate display while highlighting loads
 const createRawTokens = (code: string): TokenizedCode => ({
@@ -170,71 +217,90 @@ const createRawTokens = (code: string): TokenizedCode => ({
 });
 
 // Synchronous highlight with callback for async results
+// Synchronously retrieve cached tokens.
 export const highlightCode = (
   code: string,
   language: BundledLanguage,
-  // oxlint-disable-next-line eslint-plugin-promise(prefer-await-to-callbacks)
-  callback?: (result: TokenizedCode) => void,
 ): TokenizedCode | null => {
-  const tokensCacheKey = getTokensCacheKey(code, language);
+  if (typeof window === "undefined") return null;
 
-  // Return cached result if available (client-side only to prevent hydration mismatch)
-  if (typeof window !== "undefined") {
-    const cached = tokensCache.get(tokensCacheKey);
-    if (cached) {
-      return cached;
-    }
+  const key = getTokensCacheKey(code, language);
+
+  return getCachedTokens(key);
+};
+
+// Asynchronously highlight code with request deduplication
+// and automatic subscriber cleanup.
+const subscribeToHighlight = (
+  code: string,
+  language: BundledLanguage,
+  callback: (result: TokenizedCode) => void,
+): (() => void) => {
+  const key = getTokensCacheKey(code, language);
+
+  let cancelled = false;
+
+  const cached = getCachedTokens(key);
+
+  if (cached) {
+    callback(cached);
+    return () => {
+      cancelled = true;
+    };
   }
 
-  // Subscribe callback if provided
-  if (callback) {
-    if (!subscribers.has(tokensCacheKey)) {
-      subscribers.set(tokensCacheKey, new Set());
-    }
-    subscribers.get(tokensCacheKey)?.add(callback);
-  }
+  let promise = inFlightHighlights.get(key);
 
-  // Start highlighting in background - fire-and-forget async pattern
-  getHighlighter(language)
-    // oxlint-disable-next-line eslint-plugin-promise(prefer-await-to-then)
-    .then((highlighter) => {
-      const availableLangs = highlighter.getLoadedLanguages();
-      const langToUse = availableLangs.includes(language) ? language : "text";
+  if (!promise) {
+    promise = getHighlighter(language)
+      .then((highlighter) => {
+        const availableLangs = highlighter.getLoadedLanguages();
 
-      const result = highlighter.codeToTokens(code, {
-        lang: langToUse,
-        themes: {
-          dark: "github-dark",
-          light: "github-light",
-        },
+        const langToUse = availableLangs.includes(language)
+          ? language
+          : "text";
+
+        const result = highlighter.codeToTokens(code, {
+          lang: langToUse,
+          themes: {
+            dark: "github-dark",
+            light: "github-light",
+          },
+        });
+
+        const tokenized: TokenizedCode = {
+          bg: result.bg ?? "transparent",
+          fg: result.fg ?? "inherit",
+          tokens: result.tokens,
+        };
+
+        setCachedTokens(key, tokenized);
+
+        return tokenized;
+      })
+      .finally(() => {
+        inFlightHighlights.delete(key);
       });
 
-      const tokenized: TokenizedCode = {
-        bg: result.bg ?? "transparent",
-        fg: result.fg ?? "inherit",
-        tokens: result.tokens,
-      };
+    inFlightHighlights.set(key, promise);
+  }
 
-      // Cache the result
-      tokensCache.set(tokensCacheKey, tokenized);
-
-      // Notify all subscribers
-      const subs = subscribers.get(tokensCacheKey);
-      if (subs) {
-        for (const sub of subs) {
-          sub(tokenized);
-        }
-        subscribers.delete(tokensCacheKey);
+  promise
+    .then((result) => {
+      if (!cancelled) {
+        callback(result);
       }
     })
-    // oxlint-disable-next-line eslint-plugin-promise(prefer-await-to-then), eslint-plugin-promise(prefer-await-to-callbacks)
     .catch((error) => {
       console.error("Failed to highlight code:", error);
-      subscribers.delete(tokensCacheKey);
     });
 
-  return null;
+  // unsubscribe when the component unmounts.
+  return () => {
+    cancelled = true;
+  };
 };
+
 
 // Line number styles using CSS counters
 const LINE_NUMBER_CLASSES = cn(
@@ -398,23 +464,19 @@ export const CodeBlockContent = ({
   );
 
   useEffect(() => {
-    let cancelled = false;
-
-    // Reset to raw tokens when code changes (shows current code, not stale tokens)
-    // eslint-disable-next-line
     setTokenized(highlightCode(code, language) ?? rawTokens);
 
-    // Subscribe to async highlighting result
-    highlightCode(code, language, (result) => {
-      if (!cancelled) {
+    const unsubscribe = subscribeToHighlight(
+      code,
+      language,
+      (result) => {
         setTokenized(result);
-      }
-    });
+      },
+    );
 
-    return () => {
-      cancelled = true;
-    };
+    return unsubscribe;
   }, [code, language, rawTokens]);
+
 
   return (
     <div className={cn("relative overflow-auto", className)}>
