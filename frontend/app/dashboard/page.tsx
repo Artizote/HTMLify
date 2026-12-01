@@ -12,10 +12,7 @@ import { DasshboardNavbar } from "@/components/dashboard/dashbaord-navbar";
 import { FileIcon } from "@/components/dashboard/file-icon";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { env } from "@/lib/env";
-import { getFolderByPath } from "@/lib/modules/file/file.api";
 import { getUserDashboardStats, getUserDashboardLatestModefiesItems } from "lib/utils/dashboard";
-import { FileItem, isFolderItem } from "@/lib/modules/file/file.types";
-import { getPens } from "@/lib/modules/pen/pen.api";
 import { getMe } from "@/lib/modules/user/user.actions";
 import { formatDateTime } from "@/lib/utils";
 
