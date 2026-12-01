@@ -7,7 +7,7 @@ export const getOriginalUrlFromShort = async (
   short: string,
 ): Promise<ShortLink | null> => {
   const { response: response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/shortlinks/${short}`,
+    `/v1/shortlinks/${short}`,
   );
 
   if (error) {
@@ -18,13 +18,13 @@ export const getOriginalUrlFromShort = async (
 };
 
 export async function getShortLinkById(id: number) {
-  const { response, error } = await APICall(`${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/shortlinks?id=${id}`);
+  const { response, error } = await APICall(`/v1/shortlinks?id=${id}`);
   if (error) { return null; }
   return (await response?.json()) as ShortLink;
 }
 
 export async function getShortLinkByShort(short: string) {
-  const { response, error } = await APICall(`${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/shortlinks?short=${short}`);
+  const { response, error } = await APICall(`/v1/shortlinks?short=${short}`);
   if (error) { return null; }
   return (await response?.json()) as ShortLink;
 }
@@ -34,7 +34,7 @@ export const createShortLink = async (
   isNew: boolean = false,
 ): Promise<{ data: ShortLink | null; error: string | null }> => {
   const { response: response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/shortlinks`,
+    `/v1/shortlinks`,
     {
       method: "POST",
       headers: {
@@ -51,5 +51,5 @@ export const createShortLink = async (
 };
 
 export async function hitShortLink(id: number) {
-  await APICall(`${env.NEXT_PUBLIC_BACKEND_API_URL}/internal/shortlink/hit?id=${id}`);
+  await APICall(`/internal/shortlink/hit?id=${id}`);
 };

@@ -1,4 +1,3 @@
-import { env } from "@/lib/env";
 import { APICall } from "@/lib/fetch/api";
 import { uploadWithProgress } from "@/lib/fetch/xhr";
 import { GitCloneFormType } from "@/lib/modules/file/file.schema";
@@ -26,9 +25,7 @@ export const getFileInfoByPathOrID = async ({
     params += `&show_password=true`;
   }
 
-  const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/files?${params}`,
-  );
+  const { response, error } = await APICall(`/v1/files?${params}`);
 
   if (error) return { data: null, error };
   return { data: (await response?.json()) as FileIDResponse, error: null };
@@ -37,9 +34,7 @@ export const getFileInfoByPathOrID = async ({
 export const getFileContentById = async (
   id: number,
 ): Promise<Response | null> => {
-  const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/files/${id}/content`,
-  );
+  const { response, error } = await APICall(`/v1/files/${id}/content`);
 
   if (error || !response) {
     return null;
@@ -62,14 +57,14 @@ Promise<void> => {
   const params = new URLSearchParams();
   if (id) params.set("id", String(id));
   if (path) params.set("path", path);
-  await APICall(`${env.NEXT_PUBLIC_BACKEND_API_URL}/internal/file/hit?${params.toString()}`);
+  await APICall(`/internal/file/hit?${params.toString()}`);
 };
 
 export const uploadFile = async (
   formData: FormData,
 ): Promise<{ data: FileIDResponse | null; error: string | null }> => {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/files/upload`,
+    `/v1/files/upload`,
     {
       method: "POST",
       body: formData,
@@ -127,7 +122,7 @@ export const updateFile = async (
   formData: FormData,
 ): Promise<{ data: FileIDResponse | null; error: string | null }> => {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/files/${id}/update`,
+    `/v1/files/${id}/update`,
     {
       method: "PATCH",
       body: formData,
@@ -142,7 +137,7 @@ export const updateFile = async (
 
 export const deleteFile = async (id: number) => {
   const { error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/files/${id}`,
+    `/v1/files/${id}`,
     {
       method: "DELETE",
     },
@@ -170,9 +165,7 @@ export const getFolderByPath = async (
     params.set("sort", sort);
   }
 
-  const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/folders?${params.toString()}`,
-  );
+  const { response, error } = await APICall(`/v1/folders?${params.toString()}`);
 
   if (error || !response) {
     return { data: null, error: error || "Failed to fetch folder" };
@@ -184,7 +177,7 @@ export const gitCloneFile = async (
   data: GitCloneFormType,
 ): Promise<{ data: FileIDResponse | null; error: string | null }> => {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/files/git-clone`,
+    `/v1/files/git-clone`,
     {
       method: "POST",
       headers: {

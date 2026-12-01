@@ -1,12 +1,11 @@
 import { NextRequest } from "next/server";
 
 import { APICall } from "@/lib/fetch/api";
-import { env } from "@/lib/env";
 
 
 export async function GET(_: NextRequest, { params }: { params: Promise<{ username: string; }> }) {
   const { username } = await params;
-  const { response } = await APICall(`${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/users/${username}/dp`);
+  const { response } = await APICall(`/v1/users/${username}/dp`);
 
   if (!response) {
     return new Response("DP not found.", {

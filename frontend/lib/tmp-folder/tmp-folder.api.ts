@@ -1,4 +1,3 @@
-import { env } from "@/lib/env";
 import { APICall } from "@/lib/fetch/api";
 import {
   TmpFolderMeta,
@@ -9,7 +8,7 @@ export const createTmpFolder = async (
   folderName: string,
 ): Promise<{ data: TmpFolderResponse | null; error: string | null }> => {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/tmpfolders`,
+    `/v1/tmpfolders`,
     {
       method: "POST",
       headers: {
@@ -34,7 +33,7 @@ export const AddFileToTmpFolder = async ({
   authCode: string;
 }): Promise<{ data: TmpFolderResponse | null; error: string | null }> => {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/tmpfolders/${tmpFolderId}/files`,
+    `/v1/tmpfolders/${tmpFolderId}/files`,
     {
       method: "POST",
       headers: {
@@ -62,7 +61,7 @@ export const DeleteTmpFileFromFolder = async ({
   authCode: string;
 }): Promise<{ data: TmpFolderResponse | null; error: string | null }> => {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/tmpfolders/${tmpFolderId}/files`,
+    `/v1/tmpfolders/${tmpFolderId}/files`,
     {
       method: "DELETE",
       headers: {
@@ -84,7 +83,7 @@ export const getTmpFolder = async (
   id: string,
 ): Promise<{ data: TmpFolderMeta | null; error: string | null }> => {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/tmpfolders/${id}`,
+    `/v1/tmpfolders/${id}`,
     {
       method: "GET",
       headers: {

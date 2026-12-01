@@ -18,5 +18,5 @@ export async function GET() {
   console.log("setting cookie");
   await setCookie(cookieStore, result.access_token, "access_token");
 
-  return NextResponse.json({ access_token: result.access_token });
+  return NextResponse.json({ success: true });
 }

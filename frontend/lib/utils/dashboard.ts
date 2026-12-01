@@ -18,7 +18,7 @@ type UserDashboardLatestModefies = {
 
 
 export async function getUserDashboardStats(username: string): Promise<UserDashboardStats> {
-  const { response, error } = await APICall(env.NEXT_PUBLIC_BACKEND_API_URL + `/internal/dashboard/${username}/stats`);
+  const { response, error } = await APICall(`/internal/dashboard/${username}/stats`);
   if (error || !response) {
     return {
       file: { count: 0 },
@@ -29,7 +29,7 @@ export async function getUserDashboardStats(username: string): Promise<UserDashb
 }
 
 export async function getUserDashboardLatestModefiesItems(username: string): Promise<UserDashboardLatestModefies[]> {
-  const { response, error } = await APICall(env.NEXT_PUBLIC_BACKEND_API_URL + `/internal/dashboard/${username}/latest-modified`);
+  const { response, error } = await APICall(`/internal/dashboard/${username}/latest-modified`);
   if (error || !response) {
     return [];
   }

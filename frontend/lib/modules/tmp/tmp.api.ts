@@ -1,4 +1,3 @@
-import { env } from "@/lib/env";
 import { APICall } from "@/lib/fetch/api";
 import { uploadWithProgress } from "@/lib/fetch/xhr";
 
@@ -55,9 +54,7 @@ export const createTmpFile = async (
 export const getTmpFileText = async (
   id: string,
 ): Promise<{ data: string | null; error: string | null }> => {
-  const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/tmp-files/${id}/content`,
-  );
+  const { response, error } = await APICall(`/v1/tmp-files/${id}/content`);
 
   if (error || !response) {
     return { data: null, error: error || "Failed to load file content" };

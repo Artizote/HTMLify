@@ -1,4 +1,3 @@
-import { env } from "@/lib/env";
 import { APICall } from "@/lib/fetch/api";
 
 export interface APIKeyResponse {
@@ -7,7 +6,7 @@ export interface APIKeyResponse {
 
 async function getApiKey() {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/users/me/api-key`,
+    `/v1/users/me/api-key`,
   );
   if (error || !response) {
     return { data: null, error: error || "Failed to get API key" };
@@ -20,7 +19,7 @@ async function getApiKey() {
 
 async function revokeApiKey() {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/users/me/revoke-api-key`,
+    `/v1/users/me/revoke-api-key`,
     {
       method: "POST",
     },

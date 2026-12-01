@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { env } from "@/lib/env";
 import { APICall } from "@/lib/fetch/api";
 import { UserFullInfo } from "@/lib/modules/user/user.types";
 
@@ -19,9 +18,7 @@ async function fetchMe(): Promise<{
   user: UserFullInfo | null;
   refreshedToken?: string;
 }> {
-  const { response, error, refreshedToken } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/users/me`,
-  );
+  const { response, error, refreshedToken } = await APICall(`/v1/users/me`);
   if (error) return { user: null, refreshedToken };
   const user = (await response?.json()) as UserFullInfo;
   return { user, refreshedToken };

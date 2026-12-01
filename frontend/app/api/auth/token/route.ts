@@ -19,8 +19,14 @@ export async function POST(request: Request) {
       return response;
     }
 
-    const data: { access_token: string; refresh_token: string } =
-      await response.json();
+    const data: { access_token?: string; refresh_token?: string } = await response.json();
+
+    if (!data.access_token || !data.refresh_token) {
+      return Response.json(
+        { detail: "Invalid authentication response" },
+        { status: 502 },
+      );
+    }
 
     const cookieStore = await cookies();
 

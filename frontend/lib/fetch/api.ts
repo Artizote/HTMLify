@@ -31,9 +31,12 @@ type APIResponse =
     };
 
 export async function APICall(
-  url: string,
+  endpoint: string,
   options: RequestInit = {},
 ): Promise<APIResponse> {
+  const isProxied = endpoint.startsWith("/api/");
+  const apiBase = env.NEXT_PUBLIC_BACKEND_API_URL;
+  const url = isProxied ? endpoint : new URL(endpoint, apiBase).toString();
   const isServer = typeof window === "undefined";
 
   try {
@@ -46,7 +49,6 @@ export async function APICall(
       let lastRefreshedToken: string | undefined;
       const performServerRefresh = async () => {
         try {
-          console.log("refreshing token via action");
           const { RefreshToken } =
             await import("@/lib/modules/auth/auth.actions");
           const result = await RefreshToken();
@@ -76,7 +78,7 @@ export async function APICall(
       };
 
       // Injecting internal API code for internal APIs 
-      if (url.includes("/internal/")) {
+      if (new URL(url).pathname.startsWith("/internal/")) {
         headers["X-Internal-Code"] = env.INTERNAL_API_CODE;
       }
 

@@ -1,11 +1,10 @@
-import { env } from "@/lib/env";
 import { APICall } from "@/lib/fetch/api";
 import { PenResponse } from "@/lib/modules/pen/pen.schema";
 import { base64ToString, stringToBase64 } from "@/lib/modules/pen/pen.utils";
 
 async function createPen(title: string) {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/pens`,
+    `/v1/pens`,
     {
       method: "POST",
       headers: {
@@ -41,7 +40,7 @@ async function updatePen(updatePenParams: UpdatePenParams) {
   rest.js_content = stringToBase64(rest.js_content);
 
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/pens/${id}`,
+    `/v1/pens/${id}`,
     {
       method: "PATCH",
       headers: {
@@ -61,7 +60,7 @@ async function updatePen(updatePenParams: UpdatePenParams) {
 
 async function getPenById(id: string) {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/pens/${id}?show_content=true`,
+    `/v1/pens/${id}?show_content=true`,
   );
   if (error || !response) {
     return { data: null, error: error || "Failed to get pen" };
@@ -80,9 +79,7 @@ async function getPenById(id: string) {
 }
 
 async function getPens() {
-  const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/pens`,
-  );
+  const { response, error } = await APICall(`/v1/pens`);
   if (error || !response) {
     return { data: null, error: error || "Failed to get pens" };
   }
@@ -96,7 +93,7 @@ async function deletePen(
   id: string,
 ): Promise<{ success: boolean; error: string | null }> {
   const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/pens/${id}`,
+    `/v1/pens/${id}`,
     {
       method: "DELETE",
     },
@@ -114,7 +111,7 @@ async function deletePen(
 }
 
 async function hitPen(id: string) {
-  await APICall(`${env.NEXT_PUBLIC_BACKEND_API_URL}/internal/pen/hit?id=${id}`);
+  await APICall(`/internal/pen/hit?id=${id}`);
 }
 
 export { createPen, deletePen, getPenById, getPens, hitPen, updatePen };

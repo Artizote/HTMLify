@@ -1,7 +1,9 @@
-import { env } from "@/lib/env";
 import { APICall } from "@/lib/fetch/api";
 import { UserFullInfo } from "@/lib/modules/user/user.types";
+
+
 const isServer = typeof window === "undefined";
+
 export async function getMe(): Promise<UserFullInfo | null> {
   try {
     if (isServer) {
@@ -14,9 +16,7 @@ export async function getMe(): Promise<UserFullInfo | null> {
     }
   } catch {}
 
-  const { response, error } = await APICall(
-    `${env.NEXT_PUBLIC_BACKEND_API_URL}/v1/users/me`,
-  );
+  const { response, error } = await APICall(`/v1/users/me`);
   if (error) return null;
 
   return response?.json() as Promise<UserFullInfo>;
