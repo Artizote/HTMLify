@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { Logo } from "@/components/logo";
 import { env } from "@/lib/env";
-import { StatsInsightLine } from "components/home/stats-insight-line"
+import { StatsInsightLine } from "./stats-insight-line"
 
 
 const columns = [
@@ -31,7 +31,7 @@ const columns = [
       { name: "Create a ShortLink", href: "/r" },
       { name: "Community showcase", href: "/frames" },
       { name: "Create a File",      href: "/dashboard/file/new" },
-      { name: "Create a Pen",          href: "/dashboard/pens/edit" },
+      { name: "Create a Pen",       href: "/dashboard/pens/edit" },
     ],
   },
 ];
@@ -39,7 +39,7 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border px-6 lg:px-12 py-16 lg:py-20">
+    <footer className="mt-20 border-t border-border px-6 lg:px-12 py-16 lg:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">

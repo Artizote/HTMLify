@@ -1,14 +1,18 @@
 import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/shared/footer";
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+
+export default function RootLayout(
+  { children }: Readonly<{ children: React.ReactNode; }>
+) {
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main className="flex-1 min-h-0 pt-20 flex flex-col">{children}</main>
+      <main className="flex-1 pt-20">
+        {children}
+      </main>
+      <Footer />
     </div>
   );
 }
+

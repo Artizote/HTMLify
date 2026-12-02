@@ -20,7 +20,7 @@ const cards = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border">
-      <div className="mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-6 py-24 md:py-28">
+      <div className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-6xl flex-col justify-center px-6 py-24 md:py-28">
         <div className="max-w-3xl">
           <span className="font-mono text-xs text-muted-foreground/60 tracking-widest uppercase">
             # code - host - share
