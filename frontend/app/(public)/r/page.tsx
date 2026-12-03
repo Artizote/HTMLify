@@ -1,19 +1,30 @@
+import { PageShell } from "@/components/page-shell";
 import { Shortlink } from "@/components/shortlink/shortlink-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const ShortlinkPage = () => {
+
+export default function ShortLinkPage() {
   return (
-    <div className="w-full px-8">
-      <Card className="max-w-6xl mx-auto">
+    <PageShell
+      title="Short Link"
+      description="Create short, shareable links from long URLs."
+    >
+      <Card className="border-border/50 shadow-xl bg-background/50 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle>Shortlink</CardTitle>
+          <CardTitle className="text-base font-semibold">
+            Create Shortlink
+          </CardTitle>
+
+          <p className="text-sm text-muted-foreground">
+            Enter your URL below to generate a short and shareable link.
+          </p>
         </CardHeader>
+
         <CardContent>
           <Shortlink />
         </CardContent>
       </Card>
-    </div>
+    </PageShell>
   );
 };
 
-export default ShortlinkPage;
