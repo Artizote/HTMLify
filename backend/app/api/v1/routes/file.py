@@ -180,7 +180,7 @@ async def update_file_by_id_with_form(
     content: Optional[str | bytes] = Form(None),
     mode: Optional[FileModeEnum] = Form(None),
     visibility: Optional[FileVisibilityEnum] = Form(None),
-    password: Optional[str] = Form(None),
+    password: Optional[str] = Form(""),
     overwrite: Optional[bool] = Form(None),
 ) -> FileRead:
     if file_to_update.user != user:

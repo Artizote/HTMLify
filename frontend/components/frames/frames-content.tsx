@@ -60,7 +60,7 @@ export const FramesContent = () => {
   const [frames, setFrames] = useState<FramesFeedResponse[]>([]);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [isFetching, setIsFetching] = useState(false);
+  const [isFetching, setIsFetching] = useState(true);
   const [codePreview, setCodePreview] = useState(false);
   const [code, setCode] = useState("");
 
@@ -68,8 +68,12 @@ export const FramesContent = () => {
 
   async function fetchFrames() {
     setIsFetching(true);
+    let framesToFetch = frames.length ? frames.length : 8;
+    if (framesToFetch > 120) {
+      framesToFetch = 128;
+    }
     try {
-      const frames = await getFramesFeed(8);
+      const frames = await getFramesFeed(framesToFetch);
       setFrames((prev) => [...prev, ...frames]);
     } catch (error) {
       console.error("Failed to fetch frames:", error);
@@ -79,11 +83,13 @@ export const FramesContent = () => {
 
   async function switchPrevFrame() {
     if (currentIdx == 0) return;
+    setCodePreview(false);
     setCurrentIdx((prev) => prev - 1);
   }
 
   async function switchNextFrame() {
     if (currentIdx >= frames.length - 4) await fetchFrames();
+    setCodePreview(false);
     setCurrentIdx((prev) => prev + 1);
   }
 

@@ -115,7 +115,7 @@ class FileService:
                     "You are not allowed to update this file"
                 )
 
-        if content:
+        if content is not None:
             blob = Blob.create(content)
             file.content = blob
             file.save()
@@ -126,7 +126,7 @@ class FileService:
         if mode:
             file.set_mode(mode)
 
-        if password:
+        if password is not None:
             file.set_password(password)
 
         if title:

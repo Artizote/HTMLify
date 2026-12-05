@@ -12,7 +12,7 @@ async function searchFiles(data: SearchQuery) {
       "page_size": data.page_size.toString(),
     }
   )
-  const { response, error } = await APICall(`/v1/search${params.toString()}`);
+  const { response, error } = await APICall(`/v1/search?${params.toString()}`);
   if (error || !response) {
     return { data: null, error: error || "Failed to search files" };
   }

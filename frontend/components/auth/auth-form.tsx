@@ -169,7 +169,7 @@ export function SigninForm({ mode, className, ...props }: SigninFormProps) {
                   render={({ field, fieldState }) => (
                     <Field>
                       <FieldLabel>Email</FieldLabel>
-                      <Input {...field} placeholder="Email" />
+                      <Input {...field} tabIndex={3} placeholder="Email" />
                       {fieldState.invalid && (
                         <FieldError errors={[fieldState.error]} />
                       )}
@@ -178,7 +178,7 @@ export function SigninForm({ mode, className, ...props }: SigninFormProps) {
                 />
               )}
               <Field>
-                <Button tabIndex={3} type="submit" disabled={isPending}>
+                <Button tabIndex={4} type="submit" disabled={isPending}>
                   {config.buttonLabel}
                 </Button>
                 <FieldDescription className="text-center">

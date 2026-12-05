@@ -24,6 +24,9 @@ class SearchResultBase(BaseModel):
     @classmethod
     def from_sr(cls, sr: SearchResult):
         item = sr.item
+        if not item:
+            return
+
         return cls(
             token=str(sr.token),
             score=float(sr.score),
@@ -53,7 +56,10 @@ class SearchResultResponse(BaseModel):
     def from_srp(cls, srp: SearchResultPage):
         results = []
         for sr in srp.results:
-            results.append(SearchResultRead.from_sr(sr))
+            srr = SearchResultRead.from_sr(sr)
+            if srr:
+                results.append(srr)
+
         return cls(
             query=srp.query,
             results=results,

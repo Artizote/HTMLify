@@ -2,6 +2,7 @@ import { APICall } from "@/lib/fetch/api";
 import { uploadWithProgress } from "@/lib/fetch/xhr";
 import { GitCloneFormType } from "@/lib/modules/file/file.schema";
 import { FileIDResponse, FolderResponse } from "@/lib/modules/file/file.types";
+import { env } from "@/lib/env"
 
 type FileInfoParams =
   | { path: string; id?: never; showPassword?: boolean }
@@ -158,9 +159,7 @@ export const getFolderByPath = async (
     expand: expand.toString(),
     page: page.toString(),
   });
-  if (pageSize != null) {
-    params.append("page_size", pageSize.toString());
-  }
+  params.append("page_size", pageSize ? pageSize.toString() : env.NEXT_PUBLIC_PAGE_SIZE.toString());
   if (sort) {
     params.set("sort", sort);
   }
