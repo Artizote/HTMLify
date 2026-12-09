@@ -17,7 +17,7 @@ export function ListFiles({
   onSelect: (id: string) => void;
 }) {
   return (
-    <div className="h-full overflow-y-auto font-mono text-sm">
+    <div className="h-full min-h-0 overflow-y-auto overscroll-contain font-mono text-sm">
       {files.map((file) => {
         const active = file.id === selectedId;
         return (

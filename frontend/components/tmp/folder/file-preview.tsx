@@ -56,7 +56,7 @@ export function FileMetadata({ file }: { file: TmpFolderFile }) {
   }, [file.id, isText]);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-300">
+    <div className="flex h-full min-h-[50vh] w-full flex-col overflow-hidden bg-background text-foreground">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-4 py-2">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
           <FileIcon path={file.name} />
@@ -100,7 +100,7 @@ export function FileMetadata({ file }: { file: TmpFolderFile }) {
         />
       </div>
 
-      <div className="relative min-h-0 flex-1 overflow-y-auto">
+      <div className="h-[min(65dvh,500px)] min-h-0 w-full overflow-hidden">
         {isText ? (
           <TextPreview
             filename={file.name}
@@ -193,14 +193,7 @@ function TextPreview({
 
 export function EmptyState() {
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-6 px-8 text-center">
-      <div className="relative h-16 w-16">
-        <div className="absolute inset-0 rotate-45 border border-primary/40 rounded-sm" />
-        <div className="absolute inset-3 rounded-sm border border-dashed border-border" />
-        <div className="absolute inset-0 flex items-center justify-center font-mono text-2xl text-primary">
-          ↳
-        </div>
-      </div>
+    <div className="flex py-[30%] h-full w-full flex-col items-center justify-center gap-6 px-8 text-center">
       <div className="space-y-1">
         <p className="font-mono text-base text-foreground">select a file</p>
         <p className="font-mono text-sm text-muted-foreground">

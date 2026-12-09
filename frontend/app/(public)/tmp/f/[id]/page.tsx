@@ -71,8 +71,6 @@ const TmpFolderPage = ({ params }: { params: Promise<{ id: string }> }) => {
   useEffect(() => {
     if (!folder) return;
     if (selectedId && folder.files.some((f) => f.id === selectedId)) return;
-
-    setSelectedId(folder.files.length === 1 ? folder.files[0].id : null);
   }, [folder, selectedId]);
 
   if (loading) {
@@ -97,19 +95,11 @@ const TmpFolderPage = ({ params }: { params: Promise<{ id: string }> }) => {
     );
   }
 
-  if (folder.files.length === 0) {
-    return (
-      <div className="flex h-full items-center justify-center p-4 font-mono text-muted-foreground">
-        this folder is empty
-      </div>
-    );
-  }
-
   const files = folder.files;
   const selected = files.find((f) => f.id === selectedId) ?? null;
 
   return (
-    <div className="flex h-full w-full flex-col bg-background text-foreground">
+    <div className="flex h-[calc(100dvh-5rem)] min-h-0 w-full flex-col overflow-hidden bg-background text-foreground">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-4 py-2">
         <Folder className="size-4 shrink-0 text-primary" />
         <div className="min-w-0 flex-1">
@@ -146,33 +136,44 @@ const TmpFolderPage = ({ params }: { params: Promise<{ id: string }> }) => {
         />
       </div>
 
-      <div className="min-h-0 flex-1">
+      <div className="flex-1 min-h-0 min-w-0 overflow-hidden">
         <ResizablePanelGroup
           key={isMobile ? "vertical" : "horizontal"}
           orientation={isMobile ? "vertical" : "horizontal"}
           className="h-full w-full"
         >
           <ResizablePanel
-            defaultSize={isMobile ? 65 : 70}
-            minSize={isMobile ? "45%" : "50%"}
+            defaultSize={isMobile ? 55 : 70}
+            minSize={isMobile ? 30 : 50}
           >
-            {selected ? <FileMetadata file={selected} /> : <EmptyState />}
+            <div className="h-full min-h-0 overflow-auto">
+              {selected ? (
+                <FileMetadata file={selected} />
+              ) : (
+                  <EmptyState />
+                )}
+            </div>
           </ResizablePanel>
 
           <ResizableHandle withHandle />
 
           <ResizablePanel
-            defaultSize={isMobile ? 35 : 30}
-            minSize={isMobile ? "30%" : "20%"}
+            defaultSize={isMobile ? 45 : 30}
+            minSize={isMobile ? 25 : 20}
+            className="min-h-0 overflow-hidden"
           >
-            <ListFiles
-              files={files}
-              selectedId={selectedId}
-              onSelect={setSelectedId}
-            />
+            <div className="h-full min-h-0 overflow-hidden border-y border-border">
+              <ListFiles
+                files={files}
+                selectedId={selectedId}
+                onSelect={setSelectedId}
+              />
+            </div>
           </ResizablePanel>
+
         </ResizablePanelGroup>
       </div>
+
     </div>
   );
 };
