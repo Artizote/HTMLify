@@ -9,6 +9,7 @@ interface TmpFormStore {
   expiry: string;
   customExpiry: string;
   customUnit: string;
+  progress: number,
   error: string;
   result: TmpFile | null;
   isPending: boolean;
@@ -18,6 +19,7 @@ interface TmpFormStore {
   setExpiry: (expiry: string) => void;
   setCustomExpiry: (customExpiry: string) => void;
   setCustomUnit: (customUnit: string) => void;
+  setProgress: (progress: number) => void;
   setError: (error: string) => void;
   setResult: (result: TmpFile | null) => void;
   setIsPending: (isPending: boolean) => void;
@@ -28,6 +30,7 @@ const initialState = {
   folderName: "",
   file: null,
   name: "",
+  progress: 0,
   expiry: "86400",
   customExpiry: "60",
   customUnit: "60",
@@ -44,6 +47,7 @@ export const useTmpFormStore = create<TmpFormStore>((set) => ({
   setExpiry: (expiry) => set({ expiry }),
   setCustomExpiry: (customExpiry) => set({ customExpiry }),
   setCustomUnit: (customUnit) => set({ customUnit }),
+  setProgress: (progress) => set({ progress }),
   setError: (error) => set({ error }),
   setResult: (result) => set({ result }),
   setIsPending: (isPending) => set({ isPending }),

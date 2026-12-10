@@ -22,6 +22,7 @@ export const TmpForm = () => {
     expiry,
     customExpiry,
     customUnit,
+    progress,
     error,
     result,
     isPending,
@@ -29,6 +30,7 @@ export const TmpForm = () => {
     expiryOptions,
     setFile,
     setName,
+    setProgress,
     setExpiry,
     setCustomExpiry,
     setCustomUnit,
@@ -46,9 +48,10 @@ export const TmpForm = () => {
             <FileListItem
               name={file.name}
               size={file.size}
-              progress={100}
+              progress={progress}
               onRemove={() => {
                 setFile(null);
+                setProgress(0);
                 if (file && name == file.name) {
                   setName("");
                 }

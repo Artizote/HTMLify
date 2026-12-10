@@ -22,6 +22,7 @@ export const useTmpForm = () => {
     expiry,
     customExpiry,
     customUnit,
+    progress,
     error,
     result,
     isPending,
@@ -30,6 +31,7 @@ export const useTmpForm = () => {
     setExpiry,
     setCustomExpiry,
     setCustomUnit,
+    setProgress,
     setError,
     setResult,
     setIsPending,
@@ -59,6 +61,8 @@ export const useTmpForm = () => {
       file,
       name: name || undefined,
       expiry: finalExpiry,
+    }, {
+      onProgress: (progress) => setProgress(progress),
     });
     if (apiError || !data) {
       setError(apiError || "Failed to upload temporary file");
@@ -68,17 +72,20 @@ export const useTmpForm = () => {
     setResult(data);
     setFile(null);
     setName("");
+    setProgress(0);
     setError("");
     setIsPending(false);
   }, [
     file,
     name,
+    progress,
     expiry,
     customExpiry,
     customUnit,
     isCustom,
     setFile,
     setName,
+    setProgress,
     setError,
     setResult,
     setIsPending,
@@ -91,6 +98,7 @@ export const useTmpForm = () => {
     expiry,
     customExpiry,
     customUnit,
+    progress,
     error,
     result,
     isPending,
@@ -102,6 +110,7 @@ export const useTmpForm = () => {
     setExpiry,
     setCustomExpiry,
     setCustomUnit,
+    setProgress,
     setError,
     handleSubmit,
     reset,

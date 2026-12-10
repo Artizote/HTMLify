@@ -30,30 +30,36 @@ export function FileListItem({
   const done = progress >= 100;
 
   return (
-    <div className="flex items-center gap-3 p-2 relative border-b border-border/40 hover:bg-foreground/5">
+    <div className="flex items-center gap-3 p-2 relative border-b border-border/40 hover:bg-foreground/5 overflow-hidden">
       {!done && (
         <div
           style={{ width: `${progress}%` }}
-          className="absolute h-full w-full left-0 top-0 bg-primary/15"
+          className="absolute inset-y-0 left-0 bg-primary/15 transition-all duration-200 pointer-events-none"
         />
       )}
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10">
+
+      <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10">
         <FileIcon path={name} />
       </div>
-      <div className="min-w-0 flex-1 text-left">
+
+      <div className="relative z-10 min-w-0 flex-1 text-left">
         <p className="truncate text-sm font-medium">{name}</p>
+
         {subtitle && (
           <p className="truncate text-[11px] text-muted-foreground font-mono">
             {subtitle}
           </p>
         )}
+
         {error && (
           <p className="truncate text-xs text-destructive">{error}</p>
         )}
+
         <p className="text-xs text-muted-foreground">{formatBytes(size)}</p>
       </div>
+
       {!done && (
-        <span className="shrink-0 text-xs text-muted-foreground">
+        <span className="relative z-10 shrink-0 text-xs text-muted-foreground">
           {progress}%
         </span>
       )}
