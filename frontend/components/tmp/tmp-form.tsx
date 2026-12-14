@@ -48,7 +48,7 @@ export const TmpForm = () => {
             <FileListItem
               name={file.name}
               size={file.size}
-              progress={progress}
+              progress={progress ? progress : 100}
               onRemove={() => {
                 setFile(null);
                 setProgress(0);

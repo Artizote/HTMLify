@@ -1,5 +1,5 @@
 import { getResourceStats } from "@/lib/modules/stats/stats.api"
-import { formatCount, formatHits, formatSize } from "@/lib/utils/format"
+import { formatCount, formatHits, formatBytes } from "@/lib/utils/format"
 
 
 async function getRandomStats() {
@@ -23,7 +23,7 @@ export async function getRandomStatsInsightLine() {
 
   switch (field)  {
     case "count": value = formatCount(value); break;
-    case "size":  value = formatSize(value);  break;
+    case "size":  value = formatBytes(value);  break;
     case "hits":  value = formatHits(value);  break;
   }
 

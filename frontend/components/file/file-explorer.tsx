@@ -3,7 +3,7 @@ import { Folder, File, ExternalLink } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { pathToPublicUrl, encodeUrlPath } from "@/lib/utils";
-import { formatSize } from "lib/utils/format"
+import { formatBytes } from "lib/utils/format"
 
 /*
  * TODO:
@@ -98,7 +98,7 @@ function ResultRow({ item }: { item: ExplorerItem }) {
         ) : (
           <>
             <span className="capitalize">{item.type}</span>
-            <span>{formatSize(item.size)}</span>
+            <span>{formatBytes(item.size)}</span>
             <span>{new Date(item.modified).toLocaleDateString()}</span>
           </>
         )}

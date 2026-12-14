@@ -11,7 +11,7 @@ export function formatCount(count: number): string {
   return rounded.toString();
 }
 
-export function formatSize(size: number): string {
+export function formatBytes(size: number): string {
   let units = ["B", "KB", "MB", "GB", "TB"];
   let degree = 0;
   while (size > 1024) {

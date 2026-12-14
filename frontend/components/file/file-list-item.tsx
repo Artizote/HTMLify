@@ -2,7 +2,7 @@ import { ExternalLink, Folder, RotateCw, Trash2 } from "lucide-react";
 
 import { FileIcon } from "@/components/dashboard/file-icon";
 import { Button } from "@/components/ui/button";
-import { formatBytes } from "@/lib/utils";
+import { formatBytes } from "@/lib/utils/format";
 
 interface FileListItemProps {
   name: string;

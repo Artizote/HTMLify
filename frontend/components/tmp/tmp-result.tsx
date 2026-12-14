@@ -26,12 +26,12 @@ export const TmpResult = ({ result, className, ...props }: TmpResultProps) => {
       )}
     >
       <div className="flex flex-col gap-6 lg:flex-row lg:gap-8 lg:items-start">
-        <div className="flex-1 flex flex-col gap-5">
+        <div className="min-w-0 flex-1 flex flex-col gap-5">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-widest text-foreground/70 mb-2">
               File Name
             </p>
-            <div className="flex items-center gap-2.5 rounded-lg">
+            <div className="flex min-w-0 items-center gap-2.5 rounded-lg">
               <FileIcon path={result.name} />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-mono text-sm text-muted-foreground">
@@ -59,7 +59,7 @@ export const TmpResult = ({ result, className, ...props }: TmpResultProps) => {
             <p className="text-[11px] font-medium uppercase tracking-widest text-foreground/70 mb-2">
               Expires On
             </p>
-            <div className="flex items-center gap-2.5 rounded-lg">
+            <div className="flex min-w-0 items-center gap-2.5 rounded-lg">
               <Clock size={14} className="text-primary" />
               <span className="font-mono text-sm text-muted-foreground">
                 {expiryDate}

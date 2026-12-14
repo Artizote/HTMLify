@@ -12,7 +12,8 @@
   --primary: oklch(0.6487 0.1538 150.3071);
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.6746 0.1414 261.338);
-  --secondary-foreground: oklch(1 0 0) --muted: oklch(0.8828 0.0285 98.1033);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.8828 0.0285 98.1033);
   --muted-foreground: oklch(0.5382 0 0);
   --accent: oklch(0.8269 0.108 211.9627);
   --accent-foreground: oklch(0.3211 0 0);
@@ -196,13 +197,17 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    @apply font-mono;
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-background text-foreground;
   }
 
-  html {
-    @apply font-mono;
-    scroll-behavior: smooth;
+  button:not(:disabled), [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
   }
 }
 
