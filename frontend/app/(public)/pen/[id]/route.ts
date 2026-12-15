@@ -8,7 +8,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
 
   const { data, error } = await getPenById(id);
   if (error || !data) {
-    return null;
+    // TODO: fix
+    return;
   }
 
   const html = buildPenHtml(

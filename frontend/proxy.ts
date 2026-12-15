@@ -10,12 +10,10 @@ import {
 
 import { serverFile } from "@/lib/modules/file/file.proxy";
 import { excludePaths } from "@/lib/modules/proxy/proxy.config";
-import { serveTmpFile } from "@/lib/modules/tmp/tmp.proxy";
 
 import { env } from "@/lib/env";
 
 
-const tmpPaths        = ["/tmp"];
 const protectedRoutes = [...AUTH_ONLY_ROUTES, ...PROTECTED_ROUTES];
 
 const matchRoute = (pathname: string, routes: string[]) =>
@@ -25,7 +23,6 @@ const matchRoute = (pathname: string, routes: string[]) =>
       pathname.startsWith(`${route}/`),
   );
 
-const isTmp            = (pathname: string) => matchRoute(pathname, tmpPaths);
 const isDashboardRoute = (pathname: string) => matchRoute(pathname, DASHBOARD_ROUTES);
 const isStaticAsset    = (pathname: string) => {
   if (
@@ -62,17 +59,6 @@ export async function proxy(request: NextRequest) {
     url.hostname = dashboardHostname;
 
     return NextResponse.redirect(url);
-  }
-
-  // TmpFile
-  if (isTmp(pathname)) {
-    const id = pathname.split("/")[2];
-
-    if (id && id !== "f") {
-      return await serveTmpFile(id);
-    }
-
-    return NextResponse.next();
   }
 
   if (excludePaths.some((path) => pathname.startsWith(path))) {
