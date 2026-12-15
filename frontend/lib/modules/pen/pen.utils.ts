@@ -1,9 +1,9 @@
-function formatHtmlContent(
+function buildPenHtml(
   title: string,
-  html: string,
+  body: string,
   head: string,
   css: string,
-  js: string,
+  js: string
 ) {
   return `
 <html>
@@ -15,7 +15,7 @@ ${css}
 ${head}
   </head>
   <body>
-${html}
+${body}
     <script>
 ${js}
     </script>
@@ -24,11 +24,4 @@ ${js}
 `.trim();
 }
 
-function stringToBase64(str: string) {
-  return Buffer.from(str).toString("base64");
-}
-function base64ToString(base64: string) {
-  return Buffer.from(base64, "base64").toString("utf-8");
-}
-
-export { base64ToString, formatHtmlContent, stringToBase64 };
+export { buildPenHtml };

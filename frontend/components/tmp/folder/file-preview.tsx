@@ -23,7 +23,7 @@ import {
   MAX_TEXT_PREVIEW_SIZE,
 } from "@/lib/modules/tmp/tmp.api";
 import { TmpFolderFile } from "@/lib/tmp-folder/tmp-folder.types";
-import { formatDateTime } from "@/lib/utils";
+import { formatDateTime } from "@/lib/utils/format";
 import { downloadFile } from "@/lib/utils/actions";
 
 import { isExpired } from "./utils";

@@ -11,7 +11,7 @@ import {
   FolderItem,
   isFolderItem,
 } from "@/lib/modules/file/file.types";
-import { formatDateTime } from "@/lib/utils";
+import { formatDateTime } from "@/lib/utils/format";
 
 import { FileIcon } from "./file-icon";
 

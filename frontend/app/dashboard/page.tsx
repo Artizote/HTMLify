@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { env } from "@/lib/env";
 import { getUserDashboardStats, getUserDashboardLatestModefiesItems } from "lib/utils/dashboard";
 import { getMe } from "@/lib/modules/user/user.actions";
-import { formatDateTime } from "@/lib/utils";
+import { formatDateTime } from "@/lib/utils/format";
 
 const quickActions = [
   { title: "New File", href: "/dashboard/file/new", icon: PlusSquare },

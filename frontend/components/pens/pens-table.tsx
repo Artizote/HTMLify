@@ -18,7 +18,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { deletePen } from "@/lib/modules/pen/pen.api";
 import { PenResponse } from "@/lib/modules/pen/pen.schema";
-import { formatDateTime, pathToPublicUrl } from "@/lib/utils";
+import { pathToPublicUrl } from "@/lib/utils";
+import { formatDateTime } from "@/lib/utils/format"
 import { copyToClipboard } from "@/lib/utils/actions";
 
 export const columns: ColumnDef<PenResponse>[] = [

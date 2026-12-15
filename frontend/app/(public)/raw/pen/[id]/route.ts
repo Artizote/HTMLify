@@ -1,0 +1,27 @@
+import { NextResponse } from "next/server";
+import { buildPenHtml } from "@/lib/modules/pen/pen.utils";
+import { getPenById } from "@/lib/modules/pen/pen.api"
+
+
+export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  const { data, error } = await getPenById(id);
+  if (error || !data) {
+    return null;
+  }
+
+  const html = buildPenHtml(
+    data.title,
+    data.body_content,
+    data.head_content,
+    data.css_content,
+    data.js_content,
+  );
+
+  return new NextResponse(html, {
+    headers: {
+      "Content-Type": "text/plain",
+    },
+  });
+}

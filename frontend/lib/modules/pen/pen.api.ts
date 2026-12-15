@@ -1,6 +1,6 @@
 import { APICall } from "@/lib/fetch/api";
 import { PenResponse } from "@/lib/modules/pen/pen.schema";
-import { base64ToString, stringToBase64 } from "@/lib/modules/pen/pen.utils";
+import { base64ToString, stringToBase64 } from "@/lib/utils/encoding";
 
 async function createPen(title: string) {
   const { response, error } = await APICall(

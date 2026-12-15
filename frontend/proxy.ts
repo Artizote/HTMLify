@@ -9,7 +9,6 @@ import {
 } from "@/lib/modules/auth/auth.proxy";
 
 import { serverFile } from "@/lib/modules/file/file.proxy";
-import { serverPenContent } from "@/lib/modules/pen/pen.proxy";
 import { excludePaths } from "@/lib/modules/proxy/proxy.config";
 import { serveTmpFile } from "@/lib/modules/tmp/tmp.proxy";
 
@@ -17,7 +16,6 @@ import { env } from "@/lib/env";
 
 
 const tmpPaths        = ["/tmp"];
-const penPaths        = ["/pen"];
 const protectedRoutes = [...AUTH_ONLY_ROUTES, ...PROTECTED_ROUTES];
 
 const matchRoute = (pathname: string, routes: string[]) =>
@@ -28,7 +26,6 @@ const matchRoute = (pathname: string, routes: string[]) =>
   );
 
 const isTmp            = (pathname: string) => matchRoute(pathname, tmpPaths);
-const isPen            = (pathname: string) => matchRoute(pathname, penPaths);
 const isDashboardRoute = (pathname: string) => matchRoute(pathname, DASHBOARD_ROUTES);
 const isStaticAsset    = (pathname: string) => {
   if (
@@ -67,11 +64,6 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // API docs
-  if (pathname === "/api") {
-    return NextResponse.redirect(`${env.NEXT_PUBLIC_BACKEND_API_URL}/docs`);
-  }
-
   // TmpFile
   if (isTmp(pathname)) {
     const id = pathname.split("/")[2];
@@ -81,15 +73,6 @@ export async function proxy(request: NextRequest) {
     }
 
     return NextResponse.next();
-  }
-
-  // Pen
-  if (isPen(pathname)) {
-    const id = pathname.split("/")[2];
-
-    if (id) {
-      return await serverPenContent(id);
-    }
   }
 
   if (excludePaths.some((path) => pathname.startsWith(path))) {

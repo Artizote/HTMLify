@@ -21,7 +21,7 @@ import { EditorProvider, useEditor } from "@/hooks/use-editor";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { createPen, updatePen } from "@/lib/modules/pen/pen.api";
 import { PenResponse } from "@/lib/modules/pen/pen.schema";
-import { formatHtmlContent } from "@/lib/modules/pen/pen.utils";
+import { buildPenHtml } from "@/lib/modules/pen/pen.utils";
 import { pathToPublicUrl } from "@/lib/utils";
 
 const languages: Record<Language, { label: string; Icon: ElementType }> = {
@@ -235,7 +235,7 @@ const PenEditorContent = () => {
 
   useEffect(() => {
     if (!iframeRef.current) return;
-    iframeRef.current.srcdoc = formatHtmlContent(title, html, headContent, css, js);
+    iframeRef.current.srcdoc = buildPenHtml(title, html, headContent, css, js);
   }, [html, headContent, css, js]);
 
   return (
