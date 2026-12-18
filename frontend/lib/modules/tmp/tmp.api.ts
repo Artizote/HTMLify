@@ -54,7 +54,7 @@ export const createTmpFile = async (
 export const getTmpFileText = async (
   id: string,
 ): Promise<{ data: string | null; error: string | null }> => {
-  const { response, error } = await APICall(`/v1/tmp-files/${id}/content`);
+  const { response, error } = await APICall(`/v1/tmpfiles/${id}/content`);
 
   if (error || !response) {
     return { data: null, error: error || "Failed to load file content" };
