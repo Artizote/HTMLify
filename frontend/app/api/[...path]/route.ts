@@ -10,38 +10,47 @@ async function proxyHandler(
   request: NextRequest,
   { params }: { params: Promise<{ path: string[] }> },
 ) {
-  const path = (await params).path.join("/");
-  const search = request.nextUrl.search;
-  const targetUrl = `${env.NEXT_PUBLIC_BACKEND_API_URL}/${path}${search}`;
+  const { path: segments } = await params;
+  const path = segments.join("/");
 
-  const headers = new Headers(request.headers);
-  headers.delete("host");
-  headers.delete("content-length");
-  headers.delete("transfer-encoding");
-  headers.delete("content-encoding");
-
-
-  // only allowed paths
   if (path.startsWith("internal/")) {
     if (!ALLOWED_INTERNAL.includes(path)) {
       return new Response("Not found", { status: 404 });
     }
+  }
+
+  const targetUrl = `${env.NEXT_PUBLIC_BACKEND_API_URL}/${path}${request.nextUrl.search}`;
+
+  const headers = new Headers(request.headers);
+
+  // Remove unnecessary headers
+  headers.delete("host");
+  headers.delete("connection");
+  headers.delete("content-length");
+  headers.delete("transfer-encoding");
+
+  if (path.startsWith("internal/")) {
     headers.set("X-Internal-Code", env.INTERNAL_API_CODE);
   }
 
-  const body =
-    request.method !== "GET" && request.method !== "HEAD"
-      ? await request.arrayBuffer()
-      : undefined;
+  const hasBody = !["GET", "HEAD"].includes(request.method);
 
   const response = await fetch(targetUrl, {
     method: request.method,
     headers,
-    body,
-  });
+    body: hasBody ? request.body : undefined,
+    ...(hasBody && { duplex: "half" }), // Required by Node.js fetch when forwarding a streaming request body
+    signal: request.signal,
+    cache: "no-store",
+  } as RequestInit);
 
   const responseHeaders = new Headers(response.headers);
+
+  // Remove unnecessary headers
   responseHeaders.delete("content-encoding");
+  responseHeaders.delete("content-length");
+  responseHeaders.delete("transfer-encoding");
+  responseHeaders.delete("connection");
 
   return new Response(response.body, {
     status: response.status,
